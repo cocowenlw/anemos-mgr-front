@@ -77,6 +77,12 @@ export interface ImportDEMResponse {
   status: string
 }
 
+/** 更新 DEM 元数据请求 */
+export interface UpdateDEMAssetRequest {
+  version_tag?: string
+  description?: string
+}
+
 // ─── 建筑数据 ─────────────────────────────────────────
 
 /** 建筑 — Proto: Building */

@@ -2,7 +2,7 @@
  * 数据资产 API
  */
 
-import { get, post } from './client'
+import { get, post, put, del } from './client'
 import type {
   DEMAsset,
   GetDEMRequest,
@@ -10,6 +10,7 @@ import type {
   ListDEMAssetsResponse,
   ImportDEMRequest,
   ImportDEMResponse,
+  UpdateDEMAssetRequest,
   ListBuildingsRequest,
   ListBuildingsResponse,
   ImportBuildingsRequest,
@@ -42,6 +43,31 @@ export function listDEMAssets(params: ListDEMAssetsRequest): Promise<ListDEMAsse
 
 export function importDEM(data: ImportDEMRequest): Promise<ImportDEMResponse> {
   return post<ImportDEMResponse>('/dem/import', data)
+}
+
+export function uploadAndImportDEM(formData: FormData): Promise<ImportDEMResponse> {
+  return post<ImportDEMResponse>('/admin/dem/import', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  })
+}
+
+export function updateDEMAsset(
+  assetId: string,
+  data: UpdateDEMAssetRequest,
+): Promise<{ asset: DEMAsset }> {
+  return put<{ asset: DEMAsset }>(`/admin/dem/${assetId}`, data)
+}
+
+export function activateDEMVersion(assetId: string): Promise<{ asset: DEMAsset }> {
+  return post<{ asset: DEMAsset }>(`/admin/dem/${assetId}/activate`)
+}
+
+export function archiveDEMAsset(assetId: string): Promise<{ success: boolean }> {
+  return post<{ success: boolean }>(`/admin/dem/${assetId}/archive`)
+}
+
+export function deleteDEMAsset(assetId: string): Promise<{ success: boolean }> {
+  return del<{ success: boolean }>(`/admin/dem/${assetId}`)
 }
 
 // ─── 建筑 ─────────────────────────────────────────

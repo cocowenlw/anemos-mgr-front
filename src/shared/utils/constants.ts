@@ -99,3 +99,19 @@ export const ASSET_TYPE_LABELS: Record<string, string> = {
   cfd: 'CFD 仿真',
   meteo: '气象数据',
 }
+
+export const DEM_STATUS_LABELS: Record<string, string> = {
+  processing: '处理中',
+  inactive: '待激活',
+  active: '已激活',
+  archived: '已归档',
+  failed: '失败',
+}
+
+export const DEM_STATUS_COLORS: Record<string, string> = {
+  processing: 'processing',
+  inactive: 'default',
+  active: 'success',
+  archived: 'warning',
+  failed: 'error',
+}
