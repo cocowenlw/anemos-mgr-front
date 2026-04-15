@@ -20,15 +20,15 @@ export const TOKEN_REFRESH_AHEAD_MS = 5 * 60 * 1000
 // ─── 枚举展示映射 ───────────────────────────────────────
 
 export const REGION_STATUS_LABELS: Record<string, string> = {
-  active: '已激活',
-  inactive: '已停用',
-  preparing: '准备中',
+  REGION_STATUS_ACTIVE: '已激活',
+  REGION_STATUS_INACTIVE: '已停用',
+  REGION_STATUS_PREPARING: '准备中',
 }
 
 export const REGION_STATUS_COLORS: Record<string, string> = {
-  active: 'green',
-  inactive: 'default',
-  preparing: 'blue',
+  REGION_STATUS_ACTIVE: 'green',
+  REGION_STATUS_INACTIVE: 'default',
+  REGION_STATUS_PREPARING: 'blue',
 }
 
 export const JOB_STATUS_LABELS: Record<string, string> = {

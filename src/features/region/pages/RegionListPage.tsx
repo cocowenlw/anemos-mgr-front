@@ -52,8 +52,8 @@ export default function RegionListPage() {
       render: (_: unknown, record: Region) => (
         <Space>
           <Button type="link" size="small" onClick={() => { setEditRegion(record); setModalOpen(true) }}>编辑</Button>
-          {record.status !== 'active' && <Button type="link" size="small" onClick={() => handleStatusChange(record, 'active')}>激活</Button>}
-          {record.status === 'active' && <Button type="link" size="small" onClick={() => handleStatusChange(record, 'inactive')}>停用</Button>}
+          {record.status !== 'REGION_STATUS_ACTIVE' && <Button type="link" size="small" onClick={() => handleStatusChange(record, 'REGION_STATUS_ACTIVE')}>激活</Button>}
+          {record.status === 'REGION_STATUS_ACTIVE' && <Button type="link" size="small" onClick={() => handleStatusChange(record, 'REGION_STATUS_INACTIVE')}>停用</Button>}
           <Popconfirm title="确认删除该区域？" onConfirm={() => handleDelete(record.region_id)}>
             <Button type="link" size="small" danger>删除</Button>
           </Popconfirm>
@@ -71,7 +71,7 @@ export default function RegionListPage() {
       <div className="mb-4 flex gap-3">
         <Input.Search placeholder="搜索区域名称" style={{ width: 240 }} allowClear onSearch={setSearch} />
         <Select placeholder="状态" style={{ width: 140 }} allowClear onChange={setStatusFilter}
-          options={[{ value: 'active', label: '已激活' }, { value: 'inactive', label: '已停用' }, { value: 'preparing', label: '准备中' }]} />
+          options={[{ value: 'REGION_STATUS_ACTIVE', label: '已激活' }, { value: 'REGION_STATUS_INACTIVE', label: '已停用' }, { value: 'REGION_STATUS_PREPARING', label: '准备中' }]} />
         <Button icon={<RefreshCw size={14} />} onClick={load}>刷新</Button>
       </div>
 

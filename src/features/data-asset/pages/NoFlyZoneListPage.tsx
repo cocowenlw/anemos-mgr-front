@@ -58,7 +58,7 @@ export default function NoFlyZoneListPage() {
       <Table dataSource={sets} columns={columns} rowKey="set_id" loading={loading}
         pagination={{ current: page, total, pageSize: 20, onChange: setPage, showTotal: (t) => `共 ${t} 条` }} />
 
-      <Modal title="导入禁飞区" open={modalOpen} onCancel={() => setModalOpen(false)} onOk={handleImport} destroyOnClose>
+      <Modal title="导入禁飞区" open={modalOpen} onCancel={() => setModalOpen(false)} onOk={handleImport} destroyOnHidden>
         <Form form={form} layout="vertical" className="mt-4">
           <Form.Item name="region_id" label="区域" rules={[{ required: true }]}><RegionSelect /></Form.Item>
           <Form.Item name="file_reference" label="文件路径" rules={[{ required: true }]}><Input placeholder="MinIO/OSS 路径" /></Form.Item>

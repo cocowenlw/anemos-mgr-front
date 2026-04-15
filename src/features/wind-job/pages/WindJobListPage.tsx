@@ -100,7 +100,7 @@ export default function WindJobListPage() {
       <Table dataSource={jobs} columns={columns} rowKey="job_id" loading={loading}
         pagination={{ current: page, total, pageSize: 20, onChange: setPage, showTotal: (t) => `共 ${t} 条` }} />
 
-      <Modal title="创建风场任务" open={createOpen} onCancel={() => setCreateOpen(false)} onOk={handleCreate} destroyOnClose>
+      <Modal title="创建风场任务" open={createOpen} onCancel={() => setCreateOpen(false)} onOk={handleCreate} destroyOnHidden>
         <Form form={form} layout="vertical" className="mt-4" initialValues={{ job_type: 'recompute', priority: 'normal' }}>
           <Form.Item name="region_id" label="区域" rules={[{ required: true }]}><RegionSelect /></Form.Item>
           <Form.Item name="job_type" label="类型" rules={[{ required: true }]}>

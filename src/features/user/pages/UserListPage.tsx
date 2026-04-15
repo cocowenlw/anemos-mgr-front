@@ -106,7 +106,7 @@ export default function UserListPage() {
       <Table dataSource={users} columns={columns} rowKey="user_id" loading={loading}
         pagination={{ current: page, total, pageSize: 20, onChange: setPage, showTotal: (t) => `共 ${t} 条` }} />
 
-      <Modal title={`角色分配 — ${selectedUser?.display_name || selectedUser?.username}`} open={roleModalOpen} onCancel={() => setRoleModalOpen(false)} onOk={handleRoleSave} destroyOnClose>
+      <Modal title={`角色分配 — ${selectedUser?.display_name || selectedUser?.username}`} open={roleModalOpen} onCancel={() => setRoleModalOpen(false)} onOk={handleRoleSave} destroyOnHidden>
         <Form form={roleForm} layout="vertical" className="mt-4">
           <Form.Item name="roles" label="角色" rules={[{ required: true }]}>
             <Checkbox.Group options={[{ label: '查看者', value: 'viewer' }, { label: '操作员', value: 'operator' }, { label: '管理员', value: 'admin' }]} />

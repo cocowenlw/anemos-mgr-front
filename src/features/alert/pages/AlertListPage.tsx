@@ -67,7 +67,7 @@ export default function AlertListPage() {
       </div>
       <Table dataSource={alerts} columns={columns} rowKey="alert_id" loading={loading} pagination={{ pageSize: 20 }} />
 
-      <Modal title="确认告警" open={ackModalOpen} onCancel={() => setAckModalOpen(false)} onOk={handleAck} destroyOnClose>
+      <Modal title="确认告警" open={ackModalOpen} onCancel={() => setAckModalOpen(false)} onOk={handleAck} destroyOnHidden>
         <div className="mb-3 p-3 bg-gray-50 rounded-lg">
           <div className="text-sm font-medium">{selectedAlert?.title}</div>
           <div className="text-xs text-gray-500 mt-1">{selectedAlert?.message}</div>

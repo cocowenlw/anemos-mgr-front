@@ -64,7 +64,7 @@ export default function AlertRuleListPage() {
       <div className="mb-4"><Button icon={<RefreshCw size={14} />} onClick={load}>刷新</Button></div>
       <Table dataSource={rules} columns={columns} rowKey="rule_id" loading={loading} pagination={{ pageSize: 20 }} />
 
-      <Modal title={editRule ? '编辑规则' : '新建规则'} open={modalOpen} onCancel={() => setModalOpen(false)} onOk={handleSave} width={560} destroyOnClose>
+      <Modal title={editRule ? '编辑规则' : '新建规则'} open={modalOpen} onCancel={() => setModalOpen(false)} onOk={handleSave} width={560} destroyOnHidden>
         <Form form={form} layout="vertical" className="mt-4" initialValues={{ enabled: true, push_sse: true, severity: 'warning' }}>
           <Form.Item name="name" label="名称" rules={[{ required: true }]}><Input /></Form.Item>
           <Form.Item name="description" label="描述"><Input.TextArea rows={2} /></Form.Item>

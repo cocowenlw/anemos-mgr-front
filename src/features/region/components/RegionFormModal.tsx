@@ -51,7 +51,7 @@ export function RegionFormModal({ open, region, onClose, onSuccess }: Props) {
   }
 
   return (
-    <Modal title={isEdit ? '编辑区域' : '创建区域'} open={open} onCancel={onClose} onOk={handleSubmit} width={560} destroyOnClose>
+    <Modal title={isEdit ? '编辑区域' : '创建区域'} open={open} onCancel={onClose} onOk={handleSubmit} width={560} destroyOnHidden>
       <Form form={form} layout="vertical" className="mt-4">
         <Form.Item name="name" label="区域名称" rules={[{ required: true }]}>
           <Input placeholder="如：深圳南山试验区" />
@@ -87,7 +87,7 @@ export function RegionFormModal({ open, region, onClose, onSuccess }: Props) {
 
         {isEdit && (
           <Form.Item name="status" label="状态">
-            <Select options={[{ value: 'active', label: '已激活' }, { value: 'inactive', label: '已停用' }, { value: 'preparing', label: '准备中' }]} />
+            <Select options={[{ value: 'REGION_STATUS_ACTIVE', label: '已激活' }, { value: 'REGION_STATUS_INACTIVE', label: '已停用' }, { value: 'REGION_STATUS_PREPARING', label: '准备中' }]} />
           </Form.Item>
         )}
       </Form>

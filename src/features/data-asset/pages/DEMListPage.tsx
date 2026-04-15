@@ -167,7 +167,7 @@ export default function DEMListPage() {
 
       {/* 导入弹窗 */}
       <Modal title="导入 DEM" open={importModalOpen} onCancel={() => { setImportModalOpen(false); setFileList([]) }}
-        onOk={handleImport} confirmLoading={uploading} destroyOnClose>
+        onOk={handleImport} confirmLoading={uploading} destroyOnHidden>
         <Form form={importForm} layout="vertical" className="mt-4">
           <Form.Item name="region_id" label="区域" rules={[{ required: true }]}>
             <RegionSelect />
@@ -195,7 +195,7 @@ export default function DEMListPage() {
       {/* 编辑弹窗 */}
       <Modal title="编辑 DEM 元数据" open={editModalOpen}
         onCancel={() => { setEditModalOpen(false); setEditingAsset(null) }}
-        onOk={handleEdit} destroyOnClose>
+        onOk={handleEdit} destroyOnHidden>
         <Form form={editForm} layout="vertical" className="mt-4">
           <Form.Item name="version_tag" label="版本标签">
             <Input />

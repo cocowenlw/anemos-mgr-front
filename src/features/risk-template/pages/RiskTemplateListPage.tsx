@@ -81,7 +81,7 @@ export default function RiskTemplateListPage() {
       </div>
       <Table dataSource={templates} columns={columns} rowKey="template_id" loading={loading} pagination={{ pageSize: 20 }} />
 
-      <Modal title={editTemplate ? '编辑模板' : '新建模板'} open={modalOpen} onCancel={() => setModalOpen(false)} onOk={handleSave} width={600} destroyOnClose>
+      <Modal title={editTemplate ? '编辑模板' : '新建模板'} open={modalOpen} onCancel={() => setModalOpen(false)} onOk={handleSave} width={600} destroyOnHidden>
         <Form form={form} layout="vertical" className="mt-4">
           <div className="grid grid-cols-2 gap-x-4">
             <Form.Item name="name" label="模板名称" rules={[{ required: true }]}><Input /></Form.Item>

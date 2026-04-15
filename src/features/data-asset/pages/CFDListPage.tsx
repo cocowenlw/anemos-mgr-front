@@ -59,7 +59,7 @@ export default function CFDListPage() {
       <Table dataSource={cases} columns={columns} rowKey="case_id" loading={loading}
         pagination={{ current: page, total, pageSize: 20, onChange: setPage, showTotal: (t) => `共 ${t} 条` }} />
 
-      <Modal title="注册 CFD 工况" open={modalOpen} onCancel={() => setModalOpen(false)} onOk={handleRegister} destroyOnClose width={520}>
+      <Modal title="注册 CFD 工况" open={modalOpen} onCancel={() => setModalOpen(false)} onOk={handleRegister} destroyOnHidden width={520}>
         <Form form={form} layout="vertical" className="mt-4">
           <Form.Item name="region_id" label="区域" rules={[{ required: true }]}><RegionSelect /></Form.Item>
           <div className="grid grid-cols-2 gap-x-4">
