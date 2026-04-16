@@ -1,0 +1,62 @@
+variables:
+  REGISTRY: "172.18.3.19:15000"
+  REMOTE_HOST: "172.18.3.19"
+  REMOTE_USER: "wenlw"
+  REMOTE_DIR: "/home/wenlw/work/tenfong/anemos"
+  SERVICE_NAME: "anemos-mgr-front"
+
+stages:
+  - check
+  - build
+  - deploy
+
+# --------------------------------------------------
+# 代码检查：所有分支的 push 和 MR 都触发
+# --------------------------------------------------
+lint-and-build-check:
+  stage: check
+  image: node:20-alpine
+  tags: [docker]
+  script:
+    - npm ci
+    - npm run lint
+    - npm run build
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH && $CI_COMMIT_BRANCH != "main"'
+
+# --------------------------------------------------
+# 构建镜像 + 推送到 Registry：仅 main 分支
+# --------------------------------------------------
+build:
+  stage: build
+  image: docker:latest
+  tags: [docker]
+  script:
+    - docker build --platform linux/amd64
+        -t ${REGISTRY}/anemos/${SERVICE_NAME}:latest
+        -t ${REGISTRY}/anemos/${SERVICE_NAME}:${CI_COMMIT_SHORT_SHA}
+        .
+    - docker push ${REGISTRY}/anemos/${SERVICE_NAME}:latest
+    - docker push ${REGISTRY}/anemos/${SERVICE_NAME}:${CI_COMMIT_SHORT_SHA}
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+# --------------------------------------------------
+# 部署：SSH 到服务器拉取新镜像并重启
+# --------------------------------------------------
+deploy:
+  stage: deploy
+  image: alpine:latest
+  tags: [docker]
+  needs: [build]
+  before_script:
+    - apk add --no-cache openssh-client
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh && chmod 700 ~/.ssh
+    - ssh-keyscan -H ${REMOTE_HOST} >> ~/.ssh/known_hosts 2>/dev/null
+  script:
+    - ssh ${REMOTE_USER}@${REMOTE_HOST} "cd ${REMOTE_DIR} && docker compose pull ${SERVICE_NAME} && docker compose up -d --no-deps ${SERVICE_NAME}"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
