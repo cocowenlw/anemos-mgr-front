@@ -11,6 +11,24 @@ import axios, {
 import { ApiException, type ApiError } from '@/shared/types/api'
 import { API_BASE_URL } from '@/shared/utils/constants'
 import { useAuthStore } from '@/stores/auth'
+import { isInsideIframe, postToParent } from '@/shared/utils/embedded'
+
+/**
+ * 把 "token 过期" 这个事实告知调用方。
+ * 独立运行（顶层窗口） → 清本地 auth + 跳 /login。
+ * iframe 内运行             → 发 postMessage 给父页（anemos-front），
+ *                            由父页的 SystemIframePage 决定重登，
+ *                            **不能** 直接 window.location.href='/login'，
+ *                            否则只会把 anemos-front 的主 SPA 页顶掉。
+ */
+function handleUnrecoverable401(): void {
+  useAuthStore.getState().logout()
+  if (isInsideIframe()) {
+    postToParent('mgr:401')
+    return
+  }
+  window.location.href = '/login'
+}
 
 let isRefreshing = false
 let refreshSubscribers: Array<(token: string) => void> = []
@@ -99,8 +117,7 @@ apiClient.interceptors.response.use(
 
       if (!refreshToken) {
         isRefreshing = false
-        authStore.logout()
-        window.location.href = '/login'
+        handleUnrecoverable401()
         return Promise.reject(error)
       }
 
@@ -131,8 +148,7 @@ apiClient.interceptors.response.use(
       } catch (refreshError) {
         isRefreshing = false
         onRefreshFailed()
-        authStore.logout()
-        window.location.href = '/login'
+        handleUnrecoverable401()
         return Promise.reject(refreshError)
       }
     }

@@ -7,6 +7,7 @@ import {
   Import, UserCog,
 } from 'lucide-react'
 import { useAuth } from '@/shared/hooks/useAuth'
+import { isEmbedded } from '@/shared/utils/embedded'
 
 const { Sider, Header, Content } = Layout
 
@@ -66,6 +67,21 @@ export function AdminLayout() {
 
   const currentPath = location.pathname
   const breadcrumbTitle = breadcrumbMap[currentPath] || ''
+
+  // iframe 嵌入模式：隐藏侧栏 / 顶栏，避免 anemos-front 主应用已有导航的
+  // 情况下出现双层顶栏 / 面包屑冗余。
+  const embedded = isEmbedded()
+  if (embedded) {
+    return (
+      <Layout className="min-h-screen">
+        <Content className="p-4 bg-surface overflow-auto">
+          <div className="animate-fade-in">
+            <Outlet />
+          </div>
+        </Content>
+      </Layout>
+    )
+  }
 
   const userMenuItems = [
     {
