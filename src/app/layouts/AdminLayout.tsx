@@ -4,7 +4,7 @@ import { Outlet, useNavigate, useLocation } from 'react-router-dom'
 import {
   LayoutDashboard, MapPin, Users, Database, Brain, Cpu, Bell, Shield, FileText,
   ChevronLeft, ChevronRight, LogOut, Building2, Mountain, Plane, FlaskConical,
-  Import, UserCog,
+  Import, UserCog, CloudSun, Activity, Wind, Radar,
 } from 'lucide-react'
 import { useAuth } from '@/shared/hooks/useAuth'
 import { isEmbedded } from '@/shared/utils/embedded'
@@ -25,6 +25,23 @@ const menuItems = [
       { key: '/data-asset/no-fly-zones', icon: <Plane size={16} />, label: '禁飞区' },
       { key: '/data-asset/cfd', icon: <FlaskConical size={16} />, label: 'CFD 工况' },
       { key: '/data-asset/import-jobs', icon: <Import size={16} />, label: '导入任务' },
+    ],
+  },
+  {
+    key: 'data-mgmt',
+    icon: <CloudSun size={18} />,
+    label: '数据管理',
+    children: [
+      { key: '/data/meteo', icon: <Wind size={16} />, label: '气象数据' },
+    ],
+  },
+  {
+    key: 'device-mgmt',
+    icon: <Activity size={18} />,
+    label: '检测设备管理',
+    children: [
+      { key: '/devices/lidar', icon: <Radar size={16} />, label: '雷达站' },
+      { key: '/devices/weather-station', icon: <Wind size={16} />, label: '六要素监测器' },
     ],
   },
   { key: '/models', icon: <Brain size={18} />, label: '模型管理' },
@@ -57,6 +74,9 @@ const breadcrumbMap: Record<string, string> = {
   '/alert-rules': '告警规则',
   '/risk-templates': '风险模板',
   '/export-jobs': '报告导出',
+  '/data/meteo': '气象数据',
+  '/devices/lidar': '雷达站',
+  '/devices/weather-station': '六要素监测器',
 }
 
 export function AdminLayout() {
@@ -134,7 +154,7 @@ export function AdminLayout() {
           <Menu
             mode="inline"
             selectedKeys={[currentPath]}
-            defaultOpenKeys={['data-asset', 'alert-group']}
+            defaultOpenKeys={['data-asset', 'alert-group', 'data-mgmt', 'device-mgmt']}
             items={menuItems}
             onClick={({ key }) => navigate(key)}
             className="border-none !bg-transparent mt-2"
