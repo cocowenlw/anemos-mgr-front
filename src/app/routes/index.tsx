@@ -20,6 +20,9 @@ const AlertListPage = lazy(() => import('@/features/alert/pages/AlertListPage'))
 const AlertRuleListPage = lazy(() => import('@/features/alert/pages/AlertRuleListPage'))
 const RiskTemplateListPage = lazy(() => import('@/features/risk-template/pages/RiskTemplateListPage'))
 const ExportJobListPage = lazy(() => import('@/features/report/pages/ExportJobListPage'))
+const MeteoDataPage = lazy(() => import('@/features/meteo/pages/MeteoDataPage'))
+const LidarStationPage = lazy(() => import('@/features/lidar/pages/LidarStationPage'))
+const WeatherStationPage = lazy(() => import('@/features/weather-station/pages/WeatherStationPage'))
 
 function PageLoader() {
   return (
@@ -58,6 +61,9 @@ export function AppRoutes() {
           <Route path="alert-rules" element={<AlertRuleListPage />} />
           <Route path="risk-templates" element={<RiskTemplateListPage />} />
           <Route path="export-jobs" element={<ExportJobListPage />} />
+          <Route path="data/meteo" element={<MeteoDataPage />} />
+          <Route path="devices/lidar" element={<LidarStationPage />} />
+          <Route path="devices/weather-station" element={<WeatherStationPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
