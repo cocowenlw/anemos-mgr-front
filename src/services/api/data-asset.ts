@@ -135,3 +135,59 @@ export function registerCFDCase(
 ): Promise<{ case_id: string; success: boolean }> {
   return post<{ case_id: string; success: boolean }>('/cfd', data)
 }
+
+// ─── 气象 & 观测接口 ──────────────────────────────────
+
+interface MeteoSnapshot {
+  source?: string
+  resolution_deg?: number
+  coverage?: { min_lon: number; max_lon: number; min_lat: number; max_lat: number }
+}
+
+interface MeteoDataPoint {
+  time: string
+  fields?: { wind_u?: number; wind_v?: number; temperature?: number }
+}
+
+export interface QueryMeteoTimeseriesResponse {
+  data_points: MeteoDataPoint[]
+  source: string
+}
+
+export interface ObservationRecord {
+  station_id: string
+  observed_at: string
+  location?: { lon: number; lat: number; alt: number }
+  measurements?: {
+    wind_speed?: number
+    wind_dir?: number
+    temperature?: number
+    pressure?: number
+  }
+}
+
+export interface QueryObservationsResponse {
+  observations: ObservationRecord[]
+}
+
+export function getMeteoSnapshot(params: {
+  region_id: string
+}): Promise<{ snapshot: MeteoSnapshot }> {
+  return get<{ snapshot: MeteoSnapshot }>('/meteo/snapshot', { params })
+}
+
+export function queryMeteoTimeseries(params: {
+  region_id: string
+  start_time: string
+  end_time: string
+}): Promise<QueryMeteoTimeseriesResponse> {
+  return get<QueryMeteoTimeseriesResponse>('/meteo/timeseries', { params })
+}
+
+export function queryObservations(params: {
+  region_id?: string
+  station_id?: string
+  source_type: 'lidar' | 'anemometer'
+}): Promise<QueryObservationsResponse> {
+  return get<QueryObservationsResponse>('/observations', { params })
+}
