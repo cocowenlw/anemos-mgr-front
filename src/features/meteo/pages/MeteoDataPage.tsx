@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { Button, Card, Descriptions, Empty, Radio, Spin } from 'antd'
 import { RefreshCw } from 'lucide-react'
 import {
@@ -60,12 +60,18 @@ export default function MeteoDataPage() {
   const { data, loading, selectedHeight, setSelectedHeight, load, hi } =
     useMgrMeteoData(regionId)
 
-  const windSpeedData =
-    data?.timeSeries.map((t) => ({ time: t.time, value: t.windSpeed[hi] ?? 0 })) ?? []
-  const windDirData =
-    data?.timeSeries.map((t) => ({ time: t.time, value: t.windDir[hi] ?? 0 })) ?? []
-  const tempData =
-    data?.timeSeries.map((t) => ({ time: t.time, value: t.temperature[hi] ?? 0 })) ?? []
+  const windSpeedData = useMemo(
+    () => data?.timeSeries.map((t) => ({ time: t.time, value: t.windSpeed[hi] ?? 0 })) ?? [],
+    [data, hi],
+  )
+  const windDirData = useMemo(
+    () => data?.timeSeries.map((t) => ({ time: t.time, value: t.windDir[hi] ?? 0 })) ?? [],
+    [data, hi],
+  )
+  const tempData = useMemo(
+    () => data?.timeSeries.map((t) => ({ time: t.time, value: t.temperature[hi] ?? 0 })) ?? [],
+    [data, hi],
+  )
 
   return (
     <div className="flex flex-col gap-4">
