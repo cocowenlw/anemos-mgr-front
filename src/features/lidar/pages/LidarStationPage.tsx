@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Badge, Button, Card, Drawer, Empty, Radio, Spin, Table } from 'antd'
 import type { ColumnsType } from 'antd/es/table'
 import {
@@ -66,6 +66,8 @@ function buildHistory(observations: ObservationRecord[], heightIndex: number): H
     .map((obs) => {
       const base = obs.measurements?.wind_speed ?? 0
       const h = LIDAR_HEIGHTS[heightIndex] ?? 100
+      // Power-law profile from reference height 100m (lidar measurement altitude).
+      // Exponent 0.2 represents open terrain; useMgrMeteoData uses 0.18 from 10m reference.
       return {
         time: obs.observed_at,
         windSpeed: base * Math.pow(h / 100, 0.2),
@@ -84,6 +86,7 @@ export default function LidarStationPage() {
   const [allObs, setAllObs] = useState<ObservationRecord[]>([])
   const [detailLoading, setDetailLoading] = useState(false)
   const [selectedHeight, setSelectedHeight] = useState(100)
+  const detailTokenRef = useRef(0)
 
   const loadStations = useCallback(async () => {
     if (!regionId) return
@@ -104,6 +107,7 @@ export default function LidarStationPage() {
   }, [loadStations])
 
   const openDetail = useCallback(async (station: LidarStation) => {
+    const token = ++detailTokenRef.current
     setSelectedStation(station)
     setSelectedHeight(100)
     setDrawerOpen(true)
@@ -111,11 +115,13 @@ export default function LidarStationPage() {
     setAllObs([])
     try {
       const res = await queryObservations({ station_id: station.id, source_type: 'lidar' })
+      if (token !== detailTokenRef.current) return
       setAllObs(res.observations)
     } catch (err) {
+      if (token !== detailTokenRef.current) return
       console.error('[LidarStationPage] openDetail', err)
     } finally {
-      setDetailLoading(false)
+      if (token === detailTokenRef.current) setDetailLoading(false)
     }
   }, [])
 
