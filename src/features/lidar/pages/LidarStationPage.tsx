@@ -61,15 +61,17 @@ function buildStations(observations: ObservationRecord[]): LidarStation[] {
 }
 
 function buildHistory(observations: ObservationRecord[], heightIndex: number): HistoryPoint[] {
-  return observations.map((obs) => {
-    const base = obs.measurements?.wind_speed ?? 0
-    const h = LIDAR_HEIGHTS[heightIndex] ?? 100
-    return {
-      time: obs.observed_at,
-      windSpeed: base * Math.pow(h / 100, 0.2),
-      windDir: obs.measurements?.wind_dir ?? 0,
-    }
-  })
+  return [...observations]
+    .sort((a, b) => a.observed_at.localeCompare(b.observed_at))
+    .map((obs) => {
+      const base = obs.measurements?.wind_speed ?? 0
+      const h = LIDAR_HEIGHTS[heightIndex] ?? 100
+      return {
+        time: obs.observed_at,
+        windSpeed: base * Math.pow(h / 100, 0.2),
+        windDir: obs.measurements?.wind_dir ?? 0,
+      }
+    })
 }
 
 export default function LidarStationPage() {
@@ -103,6 +105,7 @@ export default function LidarStationPage() {
 
   const openDetail = useCallback(async (station: LidarStation) => {
     setSelectedStation(station)
+    setSelectedHeight(100)
     setDrawerOpen(true)
     setDetailLoading(true)
     setAllObs([])
