@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback, useEffect, useRef } from 'react'
 import { getMeteoSnapshot, queryMeteoTimeseries } from '@/services/api/data-asset'
 
 const METEO_HEIGHTS = [10, 50, 100, 200, 300, 500]
@@ -20,15 +20,17 @@ export interface MgrMeteoData {
   timeSeries: MeteoTimePoint[]
 }
 
-export const MGR_METEO_HEIGHTS = METEO_HEIGHTS
+export const MGR_METEO_HEIGHTS: readonly number[] = Object.freeze([...METEO_HEIGHTS])
 
 export function useMgrMeteoData(regionId: string | undefined) {
   const [data, setData] = useState<MgrMeteoData | null>(null)
   const [loading, setLoading] = useState(false)
   const [selectedHeight, setSelectedHeight] = useState(100)
+  const loadRef = useRef(0)
 
   const load = useCallback(async () => {
     if (!regionId) return
+    const token = ++loadRef.current
     setLoading(true)
     try {
       const now = Date.now()
@@ -38,6 +40,7 @@ export function useMgrMeteoData(regionId: string | undefined) {
         getMeteoSnapshot({ region_id: regionId }),
         queryMeteoTimeseries({ region_id: regionId, start_time, end_time }),
       ])
+      if (token !== loadRef.current) return
       const timeSeries: MeteoTimePoint[] = timeseriesRes.data_points.map((pt) => {
         const u = pt.fields?.wind_u ?? 0
         const v = pt.fields?.wind_v ?? 0
@@ -69,10 +72,11 @@ export function useMgrMeteoData(regionId: string | undefined) {
         timeSeries,
       })
     } catch (err) {
+      if (token !== loadRef.current) return
       console.error('[useMgrMeteoData]', err)
       setData(null)
     } finally {
-      setLoading(false)
+      if (token === loadRef.current) setLoading(false)
     }
   }, [regionId])
 
