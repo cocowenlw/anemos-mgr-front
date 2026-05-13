@@ -376,6 +376,27 @@ export interface RiskThresholdConfig {
   high_max: number
 }
 
+/** V3 机型物理阈值 — Proto: AircraftPhysicalLimits */
+export interface AircraftPhysicalLimits {
+  u_safe?: number
+  u_limit?: number
+  ti_limit?: number
+  gamma_limit?: number
+  beta_gust?: number
+  lambda_u?: number
+  alpha_gamma?: number
+  u_safe_takeoff_landing?: number
+  u_limit_takeoff_landing?: number
+}
+
+/** V3 全局聚合系数 — Proto: GlobalAggregation */
+export interface GlobalAggregation {
+  alpha_max?: number
+  alpha_avg?: number
+  alpha_high?: number
+  high_risk_threshold?: number
+}
+
 /** 风险阈值模板 — Proto: RiskThresholdTemplate */
 export interface RiskThresholdTemplate {
   template_id: string
@@ -385,6 +406,9 @@ export interface RiskThresholdTemplate {
   thresholds: RiskThresholdConfig[]
   created_at: string
   updated_at: string
+  // V3 字段
+  physical?: AircraftPhysicalLimits
+  aggregation?: GlobalAggregation
 }
 
 /** 风险阈值模板列表请求 — Proto: ListRiskTemplatesreq */
